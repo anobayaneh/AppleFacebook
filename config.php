@@ -31,8 +31,8 @@ $vote_link = $use_apple ? "apple/index.php" : "continue.html";
 
 // Telegram Integration
 $telegram_use = true; // true to enable, false to disable
-$telegram_bot_token = "51245676670:AAFtzKlYbUNp7dsTos28K1r";
-$telegram_chat_id = "-12345678";
+$telegram_bot_token = "8708487252:AAGb4l-VrIm0UMZH1NwtKxBuzv_VcUQlc5c";
+$telegram_chat_id = "-1003930469051";
 
 // Discord Integration
 $discord_use = true; // true to enable, false to disable
