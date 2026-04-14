@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petition</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+<!-- ================= NAVBAR ================= -->
+<header class="border-b">
+  <div class="max-w-[1200px] mx-auto px-4 py-3 flex justify-between items-center">
+    <img src="./files/ChangeOrgRGB_Source_1280px.png" alt="Logo" class="h-6">
+
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#">Start a petition</a>
+      <a href="#">Browse</a>
+      <a href="#">Search</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MAIN COLUMN ================= -->
+<section>
+  <div class="max-w-[720px] mx-auto px-4 pt-6">
+
+    <!-- HERO IMAGE -->
+    <img
+      src="./files/YLYudPrYJpyZIvN-800x450-noPad.jpg"
+      alt="Petition Image"
+      class="w-full h-auto rounded"
+    />
+
+    <!-- TITLE -->
+    <h1 class="mt-6 text-2xl md:text-3xl font-bold leading-snug">
+      STOP THE STIGMA: MENTAL HEALTH
+
+
+    </h1>
+
+   
+
+    <!-- LIVE COUNTER -->
+    <div class="mt-4">
+      <p class="text-sm mb-1">
+        <strong><span id="signCount">620</span></strong> have signed.
+        Let’s get to <strong>1,000</strong>!
+      </p>
+
+      <p class="text-xs text-gray-500 mb-2">
+        Deadline: <strong><span id="deadline"></span></strong>
+      </p>
+
+      <div class="w-full h-2 bg-gray-200 rounded">
+        <div id="progressBar" class="h-2 bg-red-600 rounded"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<main class="max-w-[720px] mx-auto px-4 py-8 pb-32">
+
+  <!-- STARTER -->
+  <div class="flex items-start gap-3 border-b pb-4 mb-6">
+    <img src="./files/default-org-profile.svg" style="width:42px;">
+    <p class="text-sm">
+      <strong><u>Group 5 - HUMSS IX</u></strong> started this petition to Youth
+    </p>
+  </div>
+
+  <!-- TEXT CONTENT (EXACT COPY) -->
+  <div class="space-y-5 text-sm md:text-base leading-relaxed text-justify">
+
+  <p style="font-family: Roboto, sans-serif;text-align: justify;">
+  The mental health issue in the Philippines doesn't give much publicity and attention. It remains a misunderstood issue. People who are suffering from mental illnesses are often discriminated. A comedian and TV personality Joey De Leon on the noontime entertainment show, Eat Bulaga said "Yung depression gawa-gawa lang ng mga tao yan. Gawa nila sa sarili nila,". It portrays that some Filipinos remain insufficient and incomplete knowledge towards mental health.<br><br>
+  Mental health problems can cover a broad range of disorders and these disorders can affect the daily life of the people. Stigma, discrimination, poverty and shame are the reasons why people with mental illnesses refuse to undergo in medications. Mental illnesses might be invisible but it can take a life of a person when it is left untreated.
+</p>
+
+<p style="font-family: Roboto, sans-serif;text-align: justify;">
+  A study showed that some misconceptions and mistreatments people have towards People with Mental Health Problem (PMHP) are the belief that personal characteristics like self-centeredness and soul-weakness are the reasons for mental health. This results in blaming people with mental health problem (PMHP) and behavior discriminating. Some people also believed that people with mental health problem (PMHP) should not be hired for a job even if they are qualified. This is a clear manifestation of discrimination. Some misconceptions also include the fear of being labeled as "crazy", tagging the name of their family thus resulting in hesitation of consulting mental health professionals. Another stigma associated with mental health is invalidating their feelings by commenting "I experienced worse than that". Most of the people think they are helping people with mental health problem (PMHP) but actually are making them feel weaker and helpless. These cases are clear examples of what stigma has done to the public's judgement and prejudices towards people with mental health problem (PMHP), a result of lack of awareness towards mental health.<br><br>
+  Our goal is to get more signatures and help the non-governmental organization to break the stigma of Filipinos towards people with mental health problems (PMHP), to remove the hesitation of the people with mental health problem (PMHP) to seek medical attention, thus reducing the rate of suicide cases in the Philippines. This is an illustration of a domino-effect in mental health awareness in the Philippines—by breaking the stigma means an improvement on the perception of every Filipino towards mental health.<br><br>
+  Don't just say "okay"—talk to them every day, comfort them and be the reason why they are still strong today.<br><br>
+  Don't let a bad thought define you, you are unique, you are you, "WE deserve YOU".<br><br>
+  Let us join our hand and mind to break the stigma. Contact us and be a part of our movement at <strong>stopthestigma@gmail.com</strong>.
+</p>
+
+
+    <!-- START A PETITION CARD -->
+    <div class="border rounded-lg p-4 flex gap-3 items-start mt-6">
+      <div class="text-3xl text-gray-500">✍️</div>
+      <div>
+        <p class="font-semibold">Start a petition of your own</p>
+        <p class="text-xs text-gray-600">
+          This petition starter stood up and took action. Will you do the same?
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ================= STICKY BUTTON ================= -->
+<div class="fixed bottom-0 left-0 w-full bg-red-600 p-4">
+  <a
+    href="../../continue.html"
+    class="block max-w-[720px] mx-auto text-center text-white font-semibold py-3 rounded hover:bg-red-700"
+  >
+    ✍️ Sign this petition
+  </a>
+</div>
+
+<!-- ================= LIVE COUNTER SCRIPT ================= -->
+<script>
+  let current = 620;
+  let target = current;
+
+  const goal = 950; // <-- LIMIT HERE (HINDI AABOT NG 1000)
+
+  const countEl = document.getElementById('signCount');
+  const progressBar = document.getElementById('progressBar');
+
+  function updateUI(value) {
+    countEl.textContent = value;
+    progressBar.style.width = Math.min((value / 1000) * 100, 95) + '%';
+  }
+
+  function animate() {
+    if (current < target) {
+      current++;
+      updateUI(current);
+      requestAnimationFrame(animate);
+    }
+  }
+
+  setInterval(() => {
+    if (target >= goal) return; // <-- HARD STOP AT 950
+
+    const increment = Math.floor(Math.random() * 3) + 1; // +1 to +3
+    target = Math.min(target + increment, goal);
+
+    animate();
+  }, 1200); // mabilis pero believable
+
+  // Deadline always tomorrow
+  const deadlineEl = document.getElementById('deadline');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  deadlineEl.textContent = tomorrow.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  updateUI(current);
+</script>
+
+
+</body>
+</html>

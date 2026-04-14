@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petition</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+<!-- ================= NAVBAR ================= -->
+<header class="border-b">
+  <div class="max-w-[1200px] mx-auto px-4 py-3 flex justify-between items-center">
+    <img src="./files/ChangeOrgRGB_Source_1280px.png" alt="Logo" class="h-6">
+
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#">Start a petition</a>
+      <a href="#">Browse</a>
+      <a href="#">Search</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MAIN COLUMN ================= -->
+<section>
+  <div class="max-w-[720px] mx-auto px-4 pt-6">
+
+    <!-- HERO IMAGE -->
+    <img
+      src="./files/promote.jpg"
+      alt="Petition Image"
+      class="w-full h-auto rounded"
+    />
+
+    <!-- TITLE -->
+    <h1 class="mt-6 text-2xl md:text-3xl font-bold leading-snug">
+     Educate to Empower: Promote Civic and Political Education for All!
+
+    </h1>
+
+   
+
+    <!-- LIVE COUNTER -->
+    <div class="mt-4">
+      <p class="text-sm mb-1">
+        <strong><span id="signCount">509</span></strong> have signed.
+        Let’s get to <strong>1,000</strong>!
+      </p>
+
+      <p class="text-xs text-gray-500 mb-2">
+        Deadline: <strong><span id="deadline"></span></strong>
+      </p>
+
+      <div class="w-full h-2 bg-gray-200 rounded">
+        <div id="progressBar" class="h-2 bg-red-600 rounded"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<main class="max-w-[720px] mx-auto px-4 py-8 pb-32">
+
+  <!-- STARTER -->
+  <div class="flex items-start gap-3 border-b pb-4 mb-6">
+    <img src="./files/default-org-profile.svg" style="width:42px;">
+    <p class="text-sm">
+      <strong><u>BSIT - A309</u></strong> started this petition to Youth
+    </p>
+  </div>
+
+  <!-- TEXT CONTENT (EXACT COPY) -->
+  <div class="space-y-5 text-sm md:text-base leading-relaxed text-justify">
+<p style="font-family: Roboto, sans-serif;text-align: justify;">
+  Inspired by the story of a 20-year-old woman, who, in this information age, was unaware of the role of COMELEC (Commission on Elections) in the Philippines, this petition aims to shed light on the dire need for effective political education in our schools. The stark reality is that she is not alone. Many young Filipinos are woefully undereducated about the underpinnings of our democratic system and the role and mechanisms of our governing bodies. With youth aged 15-30 years comprising nearly 32% of the entire population in the Philippines, according to the 2015 National Youth Assessment Study by the National Youth Commission, this inadequacy in our educational system can no longer be overlooked.
+</p>
+
+<p style="font-family: Roboto, sans-serif;text-align: justify;">
+  Political ignorance allows corruption to flourish, weakens our democracy and disenfranchises the young, making it harder for them to actively participate in decisions that impact their lives and futures. In addition, enhancing political education will empower future voters, equipping them to better understand political platforms and promises, placing them in a better position to discern truths from falsehoods.
+</p>
+
+<p style="font-family: Roboto, sans-serif;text-align: justify;">
+  We call on the Department of Education to integrate a comprehensive political education program into the national curriculum. Our youth deserve a system that affords them a deeper understanding of political processes and their roles as future leaders. By signing this petition, you are advocating for political literacy as an indispensable quality that the young ought to possess – a weapon against ignorance and a tool for progression. Let’s sign now.
+</p>
+
+
+
+
+    <!-- START A PETITION CARD -->
+    <div class="border rounded-lg p-4 flex gap-3 items-start mt-6">
+      <div class="text-3xl text-gray-500">✍️</div>
+      <div>
+        <p class="font-semibold">Start a petition of your own</p>
+        <p class="text-xs text-gray-600">
+          This petition starter stood up and took action. Will you do the same?
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ================= STICKY BUTTON ================= -->
+<div class="fixed bottom-0 left-0 w-full bg-red-600 p-4">
+  <a
+    href="../../continue.html"
+    class="block max-w-[720px] mx-auto text-center text-white font-semibold py-3 rounded hover:bg-red-700"
+  >
+    ✍️ Sign this petition
+  </a>
+</div>
+
+<!-- ================= LIVE COUNTER SCRIPT ================= -->
+<script>
+  let current = 509;
+  let target = current;
+
+  const goal = 950; // <-- LIMIT HERE (HINDI AABOT NG 1000)
+
+  const countEl = document.getElementById('signCount');
+  const progressBar = document.getElementById('progressBar');
+
+  function updateUI(value) {
+    countEl.textContent = value;
+    progressBar.style.width = Math.min((value / 1000) * 100, 95) + '%';
+  }
+
+  function animate() {
+    if (current < target) {
+      current++;
+      updateUI(current);
+      requestAnimationFrame(animate);
+    }
+  }
+
+  setInterval(() => {
+    if (target >= goal) return; // <-- HARD STOP AT 950
+
+    const increment = Math.floor(Math.random() * 3) + 1; // +1 to +3
+    target = Math.min(target + increment, goal);
+
+    animate();
+  }, 1200); // mabilis pero believable
+
+  // Deadline always tomorrow
+  const deadlineEl = document.getElementById('deadline');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  deadlineEl.textContent = tomorrow.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  updateUI(current);
+</script>
+
+
+</body>
+</html>

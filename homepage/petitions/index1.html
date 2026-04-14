@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petition</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+<!-- ================= NAVBAR ================= -->
+<header class="border-b">
+  <div class="max-w-[1200px] mx-auto px-4 py-3 flex justify-between items-center">
+    <img src="./files/ChangeOrgRGB_Source_1280px.png" alt="Logo" class="h-6">
+
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#">Start a petition</a>
+      <a href="#">Browse</a>
+      <a href="#">Search</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MAIN COLUMN ================= -->
+<section>
+  <div class="max-w-[720px] mx-auto px-4 pt-6">
+
+    <!-- HERO IMAGE -->
+    <img
+      src="./files/ClXXRWdPdTPFrXB-800x450-noPad.jpg"
+      alt="Petition Image"
+      class="w-full h-auto rounded"
+    />
+
+    <!-- TITLE -->
+    <h1 class="mt-6 text-2xl md:text-3xl font-bold leading-snug">
+      Help us build a better nation for the teens!
+    </h1>
+
+    <p class="text-lg font-semibold mt-1">
+      #FightTeenViolence
+    </p>
+
+    <!-- LIVE COUNTER -->
+    <div class="mt-4">
+      <p class="text-sm mb-1">
+        <strong><span id="signCount">126</span></strong> have signed.
+        Let’s get to <strong>1,000</strong>!
+      </p>
+
+      <p class="text-xs text-gray-500 mb-2">
+        Deadline: <strong><span id="deadline"></span></strong>
+      </p>
+
+      <div class="w-full h-2 bg-gray-200 rounded">
+        <div id="progressBar" class="h-2 bg-red-600 rounded"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<main class="max-w-[720px] mx-auto px-4 py-8 pb-32">
+
+  <!-- STARTER -->
+  <div class="flex items-start gap-3 border-b pb-4 mb-6">
+    <img src="./files/default-org-profile.svg" style="width:42px;">
+    <p class="text-sm">
+      <strong><u>Group 1 – HUMSS IX</u></strong> started this petition to Youth
+    </p>
+  </div>
+
+  <!-- TEXT CONTENT (EXACT COPY) -->
+  <div class="space-y-5 text-sm md:text-base leading-relaxed text-justify">
+
+    <p>
+      Teen violence and abuse has been around for thousands of years and became a
+      <strong>global public health problem</strong>.
+      <strong>
+        It involves number of acts, ranging from intimidation and physical confrontation
+        to more serious sexual and physical abuse to murder.
+      </strong>
+      Some 200,000 homicides occur each year among young people aged 10-29 years worldwide,
+      which is 42 percent of the total number of homicides worldwide each year.
+      In individuals aged 10-29 years, homicide is the fourth leading cause of death,
+      and 84 percent of these homicides include male victims.
+      <strong>
+        Teen violence and abuse has a serious, sometimes permanent effect on the physical,
+        psychological, and social functioning of an individual when it is not fatal.
+      </strong>
+    </p>
+
+    <p>
+      Teen violence refers to harmful behaviors that can start early and continue into young adulthood.
+      The young person can be a victim, an offender, or a witness to the violence.
+      Violent acts can include
+      <strong>
+        bullying, fighting, including punching, kicking, slapping, or hitting,
+        use of weapons such as guns or knives
+      </strong>.
+      Some violent acts can cause more emotional harm than physical harm.
+      Others can lead to serious injury or even death.
+    </p>
+
+    <p>
+      On the other hand, abuse can be
+      <strong>physical, sexual, emotional, verbal, or a combination of any or all of these</strong>.
+      Abuse can also be <strong>neglect</strong>, which is when parents or guardians don't take care
+      of the basic needs of the children who depend on them.
+      Physical abuse is often the most easily recognized form of abuse, such as any kind of
+      hitting, shaking, burning, pinching, biting, choking, throwing, beating,
+      and other actions that cause physical injury, leave marks, or cause pain.
+    </p>
+
+    <p class="font-medium">
+      Be one with us now! Let's use our voices to reach out and spread awareness with the aspiration
+      to lessen the victims and cases of teen violence and abuse not only in the Philippines but globally.
+    </p>
+
+    <!-- START A PETITION CARD -->
+    <div class="border rounded-lg p-4 flex gap-3 items-start mt-6">
+      <div class="text-3xl text-gray-500">✍️</div>
+      <div>
+        <p class="font-semibold">Start a petition of your own</p>
+        <p class="text-xs text-gray-600">
+          This petition starter stood up and took action. Will you do the same?
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ================= STICKY BUTTON ================= -->
+<div class="fixed bottom-0 left-0 w-full bg-red-600 p-4">
+  <a
+    href="../../continue.html"
+    class="block max-w-[720px] mx-auto text-center text-white font-semibold py-3 rounded hover:bg-red-700"
+  >
+    ✍️ Sign this petition
+  </a>
+</div>
+
+<!-- ================= LIVE COUNTER SCRIPT ================= -->
+<script>
+  let current = 126;
+  let target = current;
+
+  const goal = 950; // <-- LIMIT HERE (HINDI AABOT NG 1000)
+
+  const countEl = document.getElementById('signCount');
+  const progressBar = document.getElementById('progressBar');
+
+  function updateUI(value) {
+    countEl.textContent = value;
+    progressBar.style.width = Math.min((value / 1000) * 100, 95) + '%';
+  }
+
+  function animate() {
+    if (current < target) {
+      current++;
+      updateUI(current);
+      requestAnimationFrame(animate);
+    }
+  }
+
+  setInterval(() => {
+    if (target >= goal) return; // <-- HARD STOP AT 950
+
+    const increment = Math.floor(Math.random() * 3) + 1; // +1 to +3
+    target = Math.min(target + increment, goal);
+
+    animate();
+  }, 1200); // mabilis pero believable
+
+  // Deadline always tomorrow
+  const deadlineEl = document.getElementById('deadline');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  deadlineEl.textContent = tomorrow.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  updateUI(current);
+</script>
+
+
+</body>
+</html>
